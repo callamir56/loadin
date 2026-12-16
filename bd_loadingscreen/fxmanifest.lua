@@ -18,9 +18,11 @@ loadscreen_cursor 'yes'
 
 files {
     'index.html',
+    'config.js',
     'css/style.css',
     'script/main.js',
     'logo/logo.png',
+    'fonts/*.woff2',
     'song/*',
     'video/*',
     '*.webm',

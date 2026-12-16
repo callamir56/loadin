@@ -1,118 +1,69 @@
-// Function for getting random number between 1 and 3 for song choose
-
-function getRandomSongNumber() {
-    return random = Math.floor(Math.random() * 3) + 1;
-  }
-// Function for getting random number between 1 and 3 for song choose
-
-// Function for setting a random song
-  function setNewSong() {
-  if (random == 1) {
-    document.getElementById("loading").src = "song/song1.mp3";
-    songname.innerHTML = "Asketa & Natan Chaim - More [NCS Release]";
-  }
-  else if (random == 2) {
-    document.getElementById("loading").src = "song/song2.mp3";
-    songname.innerHTML = "Akacia - Electric [NCS Release]";
-  }
-  else if (random == 3) {
-    document.getElementById("loading").src = "song/song3.mp3";
-    songname.innerHTML = "Wiguez & Vizzen - Running Wild [NCS Release]";
-  }
-
-  }
-// Function for setting a random song
-
-// Function for random song select on page loaded
-document.addEventListener("DOMContentLoaded", function () {
-    // Volání funkcí pro výběr a nastavení náhodné písně
-    var random = getRandomSongNumber();
-    setNewSong(random);
-  });
-// Function for random song select page loaded
-
-// Function for lower or higher up sound in background, its working function in script but its not noted in text//
-var play = false;
+// MUSIC - The songs and their names come from config.js (Config.songs)
+var songs = (window.Config && Array.isArray(Config.songs)) ? Config.songs.filter(function (s) { return s && s.file; }) : [];
+var currentSong = 0;
 var vid = document.getElementById("loading");
+var songname = document.getElementById("songname");
+var mutetext = document.getElementById("text");
+
+// Shows song number "index" (wraps around at both ends of the list)
+function setSong(index) {
+    if (!songs.length) {
+        songname.textContent = "";
+        return;
+    }
+    currentSong = (index + songs.length) % songs.length;
+    vid.src = "song/" + songs[currentSong].file;
+    // textContent, not innerHTML: a name may contain characters like & or <
+    songname.textContent = songs[currentSong].name || songs[currentSong].file;
+}
+
+// A random song when the loading screen opens
+setSong(Math.floor(Math.random() * songs.length));
 vid.volume = 0.2;
+// MUSIC - The songs and their names come from config.js (Config.songs)
+
+// Function for lower or higher up sound in background
 window.addEventListener('keyup', function(e) {
-    if (e.which == 38) { // ArrowDOWN
+    if (e.which == 38) { // ArrowUP
         vid.volume = Math.min(vid.volume + 0.025, 1);
-    } else if (e.which == 40) { // ArrowUP
+    } else if (e.which == 40) { // ArrowDOWN
         vid.volume = Math.max(vid.volume - 0.025, 0);
     };
 });
-// Function for lower or higher up sound in background, its working function in script but its not noted in text//
+// Function for lower or higher up sound in background
 
-var mutetext = document.getElementById("text");
-var songname = document.getElementById("songname");
-
+// Function for changing the song
 window.addEventListener("keyup", function(event) {
-    if (event.which == 37) { // ArrowLEFT
-        if (document.getElementById("loading").src.endsWith("song2.mp3")) {
-            document.getElementById("loading").src = "song/song1.mp3";
-            songname.innerHTML = "Asketa & Natan Chaim - More [NCS Release]";
+    if (!songs.length) return;
 
-        } else if (document.getElementById("loading").src.endsWith("song1.mp3")) {
-            document.getElementById("loading").src = "song/song3.mp3";
-            songname.innerHTML = "Wiguez & Vizzen Ft. Maestro Chives - Running Wild (EH!DE Remix) [NCS Release]";
-
-        } else if (document.getElementById("loading").src.endsWith("song3.mp3")) {
-            document.getElementById("loading").src = "song/song2.mp3";
-            songname.innerHTML = "Akacia - Electric [NCS Release]";
-        }
-        document.getElementById("loading").play();
-        mutetext.innerHTML = "MUTE";
+    if (event.which == 37) { // ArrowLEFT - previous song
+        setSong(currentSong - 1);
+    } else if (event.which == 39) { // ArrowRIGHT - next song
+        setSong(currentSong + 1);
+    } else {
+        return;
     }
-
-    if (event.which == 39) { // ArrowRIGHT
-        if (document.getElementById("loading").src.endsWith("song2.mp3")) {
-            document.getElementById("loading").src = "song/song3.mp3";
-            songname.innerHTML = "Wiguez & Vizzen Ft. Maestro Chives - Running Wild (EH!DE Remix) [NCS Release]";
-
-        } else if (document.getElementById("loading").src.endsWith("song3.mp3")) {
-            document.getElementById("loading").src = "song/song1.mp3";
-            songname.innerHTML = "Asketa & Natan Chaim - More [NCS Release]";
-
-        } else if (document.getElementById("loading").src.endsWith("song1.mp3")) {
-            document.getElementById("loading").src = "song/song2.mp3";
-            songname.innerHTML = "Akacia - Electric [NCS Release]";
-
-        }
-        document.getElementById("loading").play();
-        mutetext.innerHTML = "MUTE";
-    }
-    
+    var playing = vid.play();
+    if (playing && playing.catch) playing.catch(function () {});
+    mutetext.innerHTML = "MUTE";
 });
-
+// Function for changing the song
 
 // Function for pause and play music in background//
-var audio = document.querySelector('audio');
+window.addEventListener('keydown', function(event) {
+    var key = event.which || event.keyCode;
+    if (key !== 32) return; // spacebar
 
-if (audio) {
-
-    window.addEventListener('keydown', function(event) {
-
-        var key = event.which || event.keyCode;
-        var x = document.getElementById("text").innerText;
-        var y = document.getElementById("text");
-
-        if (key === 32 && x == "MUTE") { // spacebar
-
-            event.preventDefault();
-
-            audio.paused ? audio.play() : audio.pause();
-            y.innerHTML = "UNMUTE";
-
-        } else if (key === 32 && x == "UNMUTE") {
-
-            event.preventDefault();
-
-            audio.paused ? audio.play() : audio.pause();
-            y.innerHTML = "MUTE";
-        }
-    });
-}
+    event.preventDefault();
+    if (vid.paused) {
+        var playing = vid.play();
+        if (playing && playing.catch) playing.catch(function () {});
+        mutetext.innerHTML = "MUTE";
+    } else {
+        vid.pause();
+        mutetext.innerHTML = "UNMUTE";
+    }
+});
 // Function for pause and play music in background//
 
 //SHADED-TEXT - Function for switching words in loading animation

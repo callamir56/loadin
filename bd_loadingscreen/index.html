@@ -54,10 +54,23 @@
     </div>
 
     <div class="left-column">
-        <img class="server-logo" src="logo/logo.png" alt="Persian Vice">
+        <!-- Server logo (left) and server name (right), as wide as the staff panel -->
+        <div class="server-brand">
+            <img class="server-logo" src="logo/logo.png" alt="">
+            <div class="server-name">
+                <span class="server-name-main">PERSIAN</span>
+                <span class="server-name-accent">VICE</span>
+            </div>
+        </div>
 
     <div class="scroll-box">
         <div class="header">
+            <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
             <span>STAFF TEAM</span>
         </div>
             <div class="person">
@@ -107,7 +120,7 @@
 
     <div class="songname">
           <div class="slide-right">
-            <p id="songname">Akacia - Electric [NCS Release]</p>
+            <p id="songname"></p>
           </div>
     </div>
 </div>
@@ -122,10 +135,10 @@
            The video is muted because the music comes from the "song" folder.
         -->
     
-    <!-- Song that I used is NCS song Akacia - Electric [NCS Release] 
-    original link for song:https://ncs.io/akaciaelectric
-    song is changable in a folder song -->
-    <audio id="loading" src="song/song2.mp3" autoplay="true" hidden="true" loop="true"></audio>
+    <!-- Music: put the files in the "song" folder.
+    The file names and the names shown on screen are set in config.js -->
+    <audio id="loading" autoplay="true" hidden="true" loop="true"></audio>
+    <script src="config.js"></script>
     <script src="script/main.js"></script>
     
 </body>

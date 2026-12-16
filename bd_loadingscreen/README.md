@@ -10,6 +10,10 @@ This script was made for you by **BebikDEV**. We will be glad for any support on
 - Add to your **server.cfg** file:  ***ensure bd_loadingscreen***
 - Install done. Have Fun !!
 
+# Music
+- Put your songs in the **song** folder
+- Open **config.js** and set the file name and the name shown on screen for each song
+
 # Background video
 - Put your video in the **video** folder and name it **bgvideo.webm** or **bgvideo.mp4** (if both exist, the .webm one is used)
 - FiveM plays **.webm (VP8/VP9)** reliably. **.mp4 (H.264)** often does not play in game, so convert it to .webm if the background stays empty
