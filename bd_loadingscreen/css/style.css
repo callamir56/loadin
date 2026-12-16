@@ -63,98 +63,6 @@ html {
     padding-bottom: 4%;
 }
 
-.textbox {
-    color: rgb(255, 255, 255);
-    font-size: 15px;
-    font-family: 'Montserrat', sans-serif;
-    align-items: center;
-    text-shadow: -1px -1px 1px rgba(255, 255, 255, .1), 1px 1px 1px rgba(0, 0, 0, .5);
-    position: absolute;
-    bottom: 0;
-    margin-bottom: 4%;
-    margin-left: 12.25%;
-    background: var(--vi-panel);
-    box-shadow: var(--vi-panel-edge);
-    border-radius: 30px;
-    padding-top: 0.10%;
-    padding-bottom: 0.10%;
-    padding-right: 1.5%;
-    padding-left: 1.75%;
-    width: 626px;
-}
-
-.textbox2 {
-  color: rgb(255, 255, 255);
-  font-size: 15px;
-  font-family: 'Montserrat', sans-serif;
-  align-items: center;
-  text-shadow: -1px -1px 1px rgba(255, 255, 255, .1), 1px 1px 1px rgba(0, 0, 0, .5);
-  position: absolute;
-  bottom: 0;
-  margin-bottom: 4%;
-  margin-left: 51.33%;
-  background: var(--vi-panel);
-  box-shadow: var(--vi-panel-edge);
-  border-radius: 30px;
-  padding-top: 0.10%;
-  padding-bottom: 0.10%;
-  padding-right: 1.5%;
-  padding-left: 1.75%;
-  width: 626px;
-}
-
-.textbox .heading-textbox::before {
-    position: fixed;
-    content: "";
-    width: 4px;
-    height: 23px;
-    background: var(--vi-accent-vertical);
-    left: 12.3%;
-    border-radius: 20px;
-    margin-top: 1px;
-}
-
-.textbox2 .heading-textbox::before {
-  position: fixed;
-  content: "";
-  width: 4px;
-  height: 23px;
-  background: var(--vi-accent-vertical);
-  left: 51.37%;
-  border-radius: 20px;
-  margin-top: 1px;
-}
-
-
-
-
-
-/* Highlighted words in the text boxes (class name kept so the HTML still works) */
-.blue-text {
-    color: var(--vi-pink);
-}
-
-/* Player name in the welcome line */
-.player-name {
-    background: var(--vi-accent);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: var(--vi-pink);
-    text-shadow: none;
-    filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, .5));
-}
-
-.heading-textbox {
-    color: rgb(255, 255, 255);
-    font-size: 20px;
-    font-family: 'Montserrat', sans-serif;
-    text-shadow: -1px -1px 1px rgba(255, 255, 255, .1), 1px 1px 1px rgba(0, 0, 0, .5);
-    margin-bottom: -8px;
-    margin-top: 3%;
-    white-space: nowrap
-}
-
 .arrow-up,
 .arrow-down,
 .music-change,
@@ -184,12 +92,13 @@ html {
     object-fit: cover;
 }
 
+/* Logo: right side of the screen, vertically centered */
 .img-center {
-    text-align: center;
-    height: 90vh;
+    height: 100vh;
     display: flex;
-    justify-content: center;
+    justify-content: flex-end;
     align-items: center;
+    margin-right: 1%;
 }
 
 .sky {
@@ -321,13 +230,18 @@ div#circleG > .circleG:nth-child(even) {
     }
   }
 
+  /* Staff team: left side of the screen, vertically centered */
   .scroll-box {
     position: absolute;
-    height: 600px;
+    top: 0;
+    bottom: 0;
+    margin-top: auto;
+    margin-bottom: auto;
+    height: fit-content;
+    max-height: 600px;
     width: 300px;
     font-family: 'Montserrat', sans-serif;
     text-shadow: -1px -1px 1px rgba(255, 255, 255, .1), 1px 1px 1px rgba(0, 0, 0, .5);
-    margin-top: 4%;
     margin-left: 1%;
     align-items: center;
     border-radius: 10px;
@@ -391,22 +305,6 @@ div#circleG > .circleG:nth-child(even) {
 
 .admin-role{
  color: var(--vi-lilac);
-}
-
-.date{
-  position: absolute;
-  color: var(--vi-gold);
-  font-size: 12px;
-  margin-top: 3%;
-  white-space: nowrap;
-  margin-left: 60%;
-}
-
-
-.textboxh{
-  display: flex;
-  text-align: center;
-
 }
 
 .songname{
@@ -514,15 +412,3 @@ div#circleG > .circleG:nth-child(even) {
   }
 }
 
-.namePlaceholder{
-  position: absolute;
-  color: rgb(255, 255, 255);
-  font-size: 16px;
-  font-family: 'Montserrat', sans-serif;
-  text-shadow: -1px -1px 1px rgba(255, 255, 255, .1), 1px 1px 1px rgba(0, 0, 0, .5);
-  position: absolute;
-  margin-top: 4%;
-  margin-left: 20%;
-  padding-top: 10px;
-  padding-bottom: 10px;
-}
