@@ -11,9 +11,10 @@ This script was made for you by **BebikDEV**. We will be glad for any support on
 - Install done. Have Fun !!
 
 # Background video
-- Put your video in the **video** folder and name it **bgvideo.mp4** (or **bgvideo.webm**; if both exist, the .webm one is used)
+- Put your video in the **video** folder and name it **bgvideo.webm** or **bgvideo.mp4** (if both exist, the .webm one is used)
+- FiveM plays **.webm (VP8/VP9)** reliably. **.mp4 (H.264)** often does not play in game, so convert it to .webm if the background stays empty
 - The video is muted, the music comes from the **song** folder
-- If the .mp4 does not show up in game, convert it to .webm (VP8/VP9) and use the same name
+- If no video can be played, the reason is printed in the F8 console (look for `[bd_loadingscreen]`)
 
 # Controls
 - **Space** (Play/Stop music)

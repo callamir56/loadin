@@ -146,4 +146,82 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById('welcomeDisplay').innerHTML = welcomes[randomWelcome];
   })();
 //RANDOMPHRASES - Phrases generated after your steamname
-  
+
+//BACKGROUND VIDEO - Looks for the background video and plays the first file that works
+(function backgroundVideo() {
+    var video = document.getElementById('bgvideo');
+    if (!video) return;
+
+    // Checked in this order. .webm first, because FiveM plays it reliably.
+    var candidates = [
+        'video/bgvideo.webm',
+        'video/bgvideo.mp4',
+        'bgvideo.webm',
+        'bgvideo.mp4'
+    ];
+    var WAIT = 4000; // ms without any answer before the next file is tried
+    var index = -1;
+    var playing = false;
+    var timer = null;
+    var report = [];
+
+    function describeError() {
+        var e = video.error;
+        if (!e) return 'unknown error';
+        var kinds = { 1: 'aborted', 2: 'could not be read', 3: 'found, but could not be decoded (unsupported codec)', 4: 'file not found' };
+        var kind = kinds[e.code] || 'error ' + e.code;
+        // Chromium reports a file it can open but not play as a demuxer/decoder error
+        if (e.code === 4 && /DEMUXER|DECODE/i.test(e.message || '')) kind = 'found, but its format/codec is not supported here';
+        return kind + (e.message ? ' [' + e.message + ']' : '');
+    }
+
+    function wait() {
+        clearTimeout(timer);
+        timer = setTimeout(function () { fail('no answer'); }, WAIT);
+    }
+
+    function fail(reason) {
+        report.push(candidates[index] + ' -> ' + reason);
+        next();
+    }
+
+    function next() {
+        clearTimeout(timer);
+        playing = false;
+        index++;
+        if (index >= candidates.length) {
+            video.removeAttribute('src');
+            video.load();
+            var mp4 = video.canPlayType('video/mp4; codecs="avc1.42E01E"') ? 'yes' : 'NO';
+            var webm = video.canPlayType('video/webm; codecs="vp9"') || video.canPlayType('video/webm; codecs="vp8"') ? 'yes' : 'NO';
+            console.warn('[bd_loadingscreen] Background video could not be played.\n  ' + report.join('\n  ') +
+                '\n  This client can play: mp4/H.264 = ' + mp4 + ', webm/VP8-VP9 = ' + webm +
+                '\n  Fix: convert the video to .webm (VP8 or VP9) and save it as video/bgvideo.webm');
+            return;
+        }
+        video.src = candidates[index];
+        video.load();
+        wait();
+    }
+
+    video.addEventListener('error', function () {
+        if (index < candidates.length) fail(describeError());
+    });
+    video.addEventListener('progress', function () {
+        if (!playing && index < candidates.length) wait();
+    });
+    video.addEventListener('loadedmetadata', function () {
+        // An mp4 whose picture codec is not supported can still "load" with sound only
+        if (!video.videoWidth) fail('found, but the picture could not be decoded (unsupported codec)');
+    });
+    video.addEventListener('loadeddata', function () {
+        if (!video.videoWidth) return;
+        playing = true;
+        clearTimeout(timer);
+        var p = video.play();
+        if (p && p.catch) p.catch(function () {});
+    });
+
+    next();
+})();
+//BACKGROUND VIDEO - Looks for the background video and plays the first file that works

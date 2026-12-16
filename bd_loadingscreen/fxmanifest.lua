@@ -23,6 +23,8 @@ files {
     'logo/logo.png',
     'song/*',
     'video/*',
+    '*.webm',
+    '*.mp4',
     'img/*'
 
 
