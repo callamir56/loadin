@@ -92,15 +92,6 @@ html {
     object-fit: cover;
 }
 
-/* Logo: right side of the screen, vertically centered */
-.img-center {
-    height: 100vh;
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    margin-right: 1%;
-}
-
 .sky {
     height: 100%;
     color: #FFF;
@@ -230,19 +221,35 @@ div#circleG > .circleG:nth-child(even) {
     }
   }
 
-  /* Staff team: left side of the screen, vertically centered */
-  .scroll-box {
+  /* Left side of the screen: server logo on top, staff team panel under it */
+  .left-column {
     position: absolute;
     top: 0;
-    bottom: 0;
-    margin-top: auto;
-    margin-bottom: auto;
-    height: fit-content;
+    left: 0;
+    margin-top: 4%;
+    margin-left: 1%;
+    width: 300px;
+  }
+
+  /* Smaller screens: shrink the column so it stays clear of the key hints */
+  @media (max-height: 850px) {
+    .left-column { zoom: 0.8; }
+  }
+  @media (max-height: 740px) {
+    .left-column { zoom: 0.68; }
+  }
+
+  .server-logo {
+    display: block;
+    width: 100%;
+    margin-bottom: 4px;
+  }
+
+  .scroll-box {
     max-height: 600px;
     width: 300px;
     font-family: 'Montserrat', sans-serif;
     text-shadow: -1px -1px 1px rgba(255, 255, 255, .1), 1px 1px 1px rgba(0, 0, 0, .5);
-    margin-left: 1%;
     align-items: center;
     border-radius: 10px;
     overflow: hidden;
