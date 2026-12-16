@@ -22,6 +22,7 @@ files {
     'script/main.js',
     'logo/logo.png',
     'song/*',
+    'video/*',
     'img/*'
 
 

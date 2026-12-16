@@ -10,6 +10,11 @@ This script was made for you by **BebikDEV**. We will be glad for any support on
 - Add to your **server.cfg** file:  ***ensure bd_loadingscreen***
 - Install done. Have Fun !!
 
+# Background video
+- Put your video in the **video** folder and name it **bgvideo.mp4** (or **bgvideo.webm**; if both exist, the .webm one is used)
+- The video is muted, the music comes from the **song** folder
+- If the .mp4 does not show up in game, convert it to .webm (VP8/VP9) and use the same name
+
 # Controls
 - **Space** (Play/Stop music)
 - **ArrowUp-Key** (Volume up)

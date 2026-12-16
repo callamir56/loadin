@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="utf-8">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
     <!--Custom fonts-->
@@ -130,12 +131,15 @@
 </div>
     
     <div class="video-background video-container noselect">
-        <iframe width="150%" height="150%" src="https://www.youtube.com/embed/o9tVz3JbjEs?controls=0&amp;showinfo=0&amp;rel=0&amp;autoplay=1&amp;loop=1&amp;mute=1" frameborder="0"></iframe>
-        </div>
-        
-        <!--Video is changable. When you are inserting the video make sure that it is in embed format 
-           video I used: https://www.youtube.com/watch?v=o9tVz3JbjEs&ab_channel=GamingCZE11
-           Video that I used is completly FREE provided by author for this loading screen
+        <video autoplay loop muted playsinline preload="auto">
+            <source src="video/bgvideo.webm" type="video/webm">
+            <source src="video/bgvideo.mp4" type="video/mp4">
+        </video>
+    </div>
+
+        <!--Background video: put your file in the "video" folder and name it bgvideo.mp4
+           (or bgvideo.webm - if both exist, the .webm one is used).
+           The video is muted because the music comes from the "song" folder.
         -->
     
     <div class="background noselect" class="noselect">
