@@ -1,0 +1,530 @@
+/* =========================================================================
+   GTA VI COLOR PALETTE
+   Change a color here and it updates everywhere in the UI.
+   ========================================================================= */
+:root {
+    --vi-purple: #8a2be2;   /* night sky violet   */
+    --vi-magenta: #e0339b;  /* neon magenta       */
+    --vi-pink: #ff4fa3;     /* Vice City pink     */
+    --vi-coral: #ff7a5c;    /* sunset coral       */
+    --vi-orange: #ff9a3c;   /* sunset orange      */
+    --vi-gold: #ffc65a;     /* low sun gold       */
+    --vi-lilac: #c18bff;    /* soft violet (text) */
+
+    /* The GTA VI logo gradient: violet -> magenta -> pink -> orange -> gold */
+    --vi-gradient: linear-gradient(90deg, #8a2be2 0%, #e0339b 32%, #ff5c8a 58%, #ff9a3c 84%, #ffc65a 100%);
+    /* Brighter part of the same gradient, for small accents and text on dark panels */
+    --vi-accent: linear-gradient(90deg, #ff4fa3 0%, #ff7a5c 50%, #ffc65a 100%);
+    --vi-accent-vertical: linear-gradient(180deg, #ffc65a 0%, #ff7a5c 50%, #ff4fa3 100%);
+
+    /* Panels: dark violet glass instead of plain black */
+    --vi-panel: linear-gradient(135deg, rgba(48, 14, 84, 0.66) 0%, rgba(22, 8, 44, 0.66) 100%);
+    --vi-panel-flat: rgba(30, 10, 58, 0.66);
+    --vi-panel-edge: inset 0 0 0 1px rgba(255, 79, 163, 0.30), 0 0 18px rgba(224, 51, 155, 0.18);
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* Sunset shown behind the video while it loads (or if it fails to load) */
+html {
+    background: linear-gradient(180deg, #120726 0%, #2e0f5c 30%, #7a1c80 58%, #c9357f 80%, #f0704a 100%);
+}
+
+.noselect {
+    -webkit-touch-callout: none; /* iOS Safari */
+    -webkit-user-select: none; /* Safari */
+    -khtml-user-select: none; /* Konqueror HTML */
+    -moz-user-select: none; /* Old versions of Firefox */
+    -ms-user-select: none; /* Internet Explorer/Edge */
+    user-select: none; /* Non-prefixed version, currently supported by Chrome, Edge, Opera, and Firefox */
+}
+
+.video-background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    z-index: -99;
+}
+
+.menu-container {
+    position: absolute;
+    bottom: 0;
+    text-align: left;
+    margin-left: 1%;
+    padding-bottom: 4%;
+}
+
+.textbox {
+    color: rgb(255, 255, 255);
+    font-size: 15px;
+    font-family: 'Montserrat', sans-serif;
+    align-items: center;
+    text-shadow: -1px -1px 1px rgba(255, 255, 255, .1), 1px 1px 1px rgba(0, 0, 0, .5);
+    position: absolute;
+    bottom: 0;
+    margin-bottom: 4%;
+    margin-left: 12.25%;
+    background: var(--vi-panel);
+    box-shadow: var(--vi-panel-edge);
+    border-radius: 30px;
+    padding-top: 0.10%;
+    padding-bottom: 0.10%;
+    padding-right: 1.5%;
+    padding-left: 1.75%;
+    width: 626px;
+}
+
+.textbox2 {
+  color: rgb(255, 255, 255);
+  font-size: 15px;
+  font-family: 'Montserrat', sans-serif;
+  align-items: center;
+  text-shadow: -1px -1px 1px rgba(255, 255, 255, .1), 1px 1px 1px rgba(0, 0, 0, .5);
+  position: absolute;
+  bottom: 0;
+  margin-bottom: 4%;
+  margin-left: 51.33%;
+  background: var(--vi-panel);
+  box-shadow: var(--vi-panel-edge);
+  border-radius: 30px;
+  padding-top: 0.10%;
+  padding-bottom: 0.10%;
+  padding-right: 1.5%;
+  padding-left: 1.75%;
+  width: 626px;
+}
+
+.textbox .heading-textbox::before {
+    position: fixed;
+    content: "";
+    width: 4px;
+    height: 23px;
+    background: var(--vi-accent-vertical);
+    left: 12.3%;
+    border-radius: 20px;
+    margin-top: 1px;
+}
+
+.textbox2 .heading-textbox::before {
+  position: fixed;
+  content: "";
+  width: 4px;
+  height: 23px;
+  background: var(--vi-accent-vertical);
+  left: 51.37%;
+  border-radius: 20px;
+  margin-top: 1px;
+}
+
+
+
+
+
+/* Highlighted words in the text boxes (class name kept so the HTML still works) */
+.blue-text {
+    color: var(--vi-pink);
+}
+
+/* Player name in the welcome line */
+.player-name {
+    background: var(--vi-accent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--vi-pink);
+    text-shadow: none;
+    filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, .5));
+}
+
+.heading-textbox {
+    color: rgb(255, 255, 255);
+    font-size: 20px;
+    font-family: 'Montserrat', sans-serif;
+    text-shadow: -1px -1px 1px rgba(255, 255, 255, .1), 1px 1px 1px rgba(0, 0, 0, .5);
+    margin-bottom: -8px;
+    margin-top: 3%;
+    white-space: nowrap
+}
+
+.arrow-up,
+.arrow-down,
+.music-change,
+.space {
+    color: rgb(255, 255, 255);
+    font-size: 15px;
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    align-items: center;
+    text-shadow: -1px -1px 1px rgba(255, 255, 255, .1), 1px 1px 1px rgba(0, 0, 0, .5);
+}
+
+.arrow-up img,
+.arrow-down img,
+.music-change img,
+.space img {
+    margin-right: 5px;
+}
+
+.video-container video {
+    /* Make video to at least 100% wide and tall */
+    min-width: 100%;
+    min-height: 100%;
+
+    /* Center the video */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.img-center {
+    text-align: center;
+    height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.sky {
+    height: 100%;
+    color: #FFF;
+    display: block;
+}
+
+#circleG {
+    position: absolute;
+    width: auto;
+    display: flex;
+    align-items: center;
+    bottom: 0;
+    right: 0;
+    margin-bottom: 4%;
+    margin-right: 1%;
+    background: var(--vi-panel);
+    box-shadow: var(--vi-panel-edge);
+    padding: 0.6%;
+    border-radius: 30px;
+}
+
+.circleG{   
+	background-color:var(--vi-pink);
+	height:10px;
+	width:10px;
+	animation-name:bounce_circleG;
+	animation-duration:1.5s;
+	animation-iteration-count:infinite;
+	animation-direction:linear;
+	border-radius:9px;
+}
+div#circleG > .circleG:nth-child(even) {
+	margin: 0 7px;
+}
+#circleG_1{
+	background-color:var(--vi-purple);
+	animation-delay:0.3s;
+}
+#circleG_2{
+	animation-delay:0.7s;
+}
+#circleG_3{
+	background-color:var(--vi-orange);
+	animation-delay:0.9s;
+}
+@keyframes bounce_circleG{
+	0%{
+	}
+	50%{
+		background-color: #fff1cf
+	}
+	100%{
+	}
+}
+
+
+.discord {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin-top: 4%;
+    margin-right: 1%;
+    background: var(--vi-panel);
+    box-shadow: var(--vi-panel-edge);
+    border-radius: 10px;
+    height: 55px;
+}
+
+.tiktok {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin-top: 7.5%;
+    margin-right: 1%;
+    background: var(--vi-panel);
+    box-shadow: var(--vi-panel-edge);
+    border-radius: 10px;
+    height: 55px;
+}
+
+.website {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin-top: 11%;
+    margin-right: 1%;
+    background: var(--vi-panel);
+    box-shadow: var(--vi-panel-edge);
+    border-radius: 10px;
+    height: 55px;
+}
+
+.shaded-text {
+    color: rgb(255, 255, 255);
+    font-size: 15px;
+    font-family: 'Montserrat', sans-serif;
+    text-shadow: -1px -1px 1px rgba(255, 255, 255, .1), 1px 1px 1px rgba(0, 0, 0, .5);
+    background-clip: text;
+    -webkit-background-clip: text;
+    animation: gradient-animation 5s infinite;
+    animation-fill-mode: forwards;
+    width: 120px;
+    text-align: center;
+  }
+
+  @keyframes gradient-animation {
+    0% {
+      background-position: 0% 50%;
+      opacity: 1;
+    }
+    20% {
+      opacity: 1;
+    }
+    40% {
+      opacity: 0;
+    }
+    60% {
+      background-position: 100% 50%;
+      opacity: 0;
+    }
+    80% {
+      opacity: 0;
+    }
+    100% {
+      background-position: 0% 50%;
+      opacity: 1;
+    }
+  }
+
+  .scroll-box {
+    position: absolute;
+    height: 600px;
+    width: 300px;
+    font-family: 'Montserrat', sans-serif;
+    text-shadow: -1px -1px 1px rgba(255, 255, 255, .1), 1px 1px 1px rgba(0, 0, 0, .5);
+    margin-top: 4%;
+    margin-left: 1%;
+    align-items: center;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/*
+.scroll-box::-webkit-scrollbar {
+  display: none;
+}
+*/
+
+.header {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    position: relative;
+    padding-left: 3.5%;
+    padding-right: 4.5%;
+    background: var(--vi-gradient);
+    text-align: center;
+    font-size: 20px;
+    border-radius: 10px 10px 0px 0px;
+}
+
+.person img {
+    width: 60px;
+    margin-right: 15px;
+    border-radius: 50%;
+}
+
+.person {
+    align-items: center;
+    display: flex;
+    background-color: var(--vi-panel-flat);
+    padding-left: 15px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.person .menu-text{
+  text-align: left;
+  padding-right: 5%;
+}
+
+.person:last-child{
+  border-radius: 0px 0px 10px 10px;
+  padding-bottom: 10px;
+}
+
+.owner-role{
+  color: var(--vi-gold);
+}
+
+.manager-role{
+ color: var(--vi-coral);
+}
+
+.developer-role{
+ color: var(--vi-pink);
+}
+
+.admin-role{
+ color: var(--vi-lilac);
+}
+
+.date{
+  position: absolute;
+  color: var(--vi-gold);
+  font-size: 12px;
+  margin-top: 3%;
+  white-space: nowrap;
+  margin-left: 60%;
+}
+
+
+.textboxh{
+  display: flex;
+  text-align: center;
+
+}
+
+.songname{
+  color: rgb(255, 255, 255);
+  font-size: 12px;
+  font-family: 'Montserrat', sans-serif;
+  text-shadow: -1px -1px 1px rgba(255, 255, 255, .1), 1px 1px 1px rgba(0, 0, 0, .5);
+  background-color: var(--vi-panel-flat);
+  border-radius: 0px 30px 30px 0px; 
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.load{
+  position: absolute;
+  right: 0;
+  margin-top: 4.5%;
+  margin-right: 6%;
+  display: flex;
+  overflow: hidden;
+}
+
+.loader{
+  height: 34px;
+  display: flex;
+  align-items: center;
+  right: 0;
+  background-color: var(--vi-panel-flat);
+  border-radius: 30px 0px 0px 30px; 
+  padding-top: 2.5px;
+  padding-bottom: 2.5px;
+  padding-right: 6px;
+  padding-left: 5px;
+}
+
+.loader .stroke {
+  display: block;
+  position: relative;
+  background: var(--vi-accent-vertical);
+  height: 50%;
+  width: 4px;
+  border-radius: 50px;
+  margin: 0 3px;
+  animation: animate 0.9s linear infinite;
+
+}
+@keyframes animate{
+  50%{
+    height: 10%;
+  }
+  70%{
+    height: 25%;
+  }
+  100%{
+    height: 50%;
+  }
+}
+
+.stroke:nth-child(1){
+  animation-delay: 0s;
+}
+.stroke:nth-child(2){
+  animation-delay: 0.3s;
+}
+.stroke:nth-child(3){
+  animation-delay: 0.6s;
+}
+
+
+.slide-right {
+  width: 200px;
+  /* animation properties */
+  -moz-transform: translateX(100%);
+  -webkit-transform: translateX(100%);
+  transform: translateX(100%);
+  
+  -moz-animation: my-animation 15s linear infinite;
+  -webkit-animation: my-animation 15s linear infinite;
+  animation: my-animation 15s linear infinite;
+}
+
+/* for Firefox */
+@-moz-keyframes my-animation {
+  from { -moz-transform: translateX(100%); }
+  to { -moz-transform: translateX(-100%); }
+}
+
+/* for Chrome */
+@-webkit-keyframes my-animation {
+  from { -webkit-transform: translateX(100%); }
+  to { -webkit-transform: translateX(-100%); }
+}
+
+@keyframes my-animation {
+  from {
+    -moz-transform: translateX(100%);
+    -webkit-transform: translateX(100%);
+    transform: translateX(100%);
+  }
+  to {
+    -moz-transform: translateX(-100%);
+    -webkit-transform: translateX(-100%);
+    transform: translateX(-100%);
+  }
+}
+
+.namePlaceholder{
+  position: absolute;
+  color: rgb(255, 255, 255);
+  font-size: 16px;
+  font-family: 'Montserrat', sans-serif;
+  text-shadow: -1px -1px 1px rgba(255, 255, 255, .1), 1px 1px 1px rgba(0, 0, 0, .5);
+  position: absolute;
+  margin-top: 4%;
+  margin-left: 20%;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
