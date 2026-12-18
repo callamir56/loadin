@@ -16,11 +16,14 @@ This script was made for you by **BebikDEV**. We will be glad for any support on
 
 # Staff Team
 - Open **config.js**, the list is in `staff`. One line is one row of the Staff Team box
-- `role` = the text under the name, `color` = the color of that text, `image` = the picture (a file in the **img** folder)
+- `role` = the text under the name, `color` = the color of that text and of the icon
+- `icon` = the icon in the circle. Available icons: `crown`, `briefcase`, `code`, `palette`, `shield`, `headset`, `gavel`, `wrench`, `video`, `star`, `gem`, `user`
 - `names` = everyone who has that role. With more than one name, the row shows them one after another: the name fades out, the next one fades in
 - Example with 3 owners: `names: ['Ali', 'Reza', 'Sara']`
-- If every person should have an own picture, write the name like this: `names: [{ name: 'Ali', image: 'ali.png' }, { name: 'Reza', image: 'reza.png' }]`
+- A picture instead of an icon: write `image: 'file.png'` instead of `icon` (the file goes in the **img** folder)
+- An own icon or picture for one person: `names: [{ name: 'Ali', icon: 'star' }, { name: 'Reza', image: 'reza.png' }]`
 - Add or remove lines to add or remove roles (keep the commas between the lines)
+- The icons are from Lucide (https://lucide.dev), license in **LICENSE-lucide-icons.txt**
 
 # Background video
 - Put your video in the **video** folder and name it **bgvideo.webm** or **bgvideo.mp4** (if both exist, the .webm one is used)

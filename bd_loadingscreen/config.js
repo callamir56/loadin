@@ -7,10 +7,10 @@ var Config = {
     ],
 
     staff: [
-        { role: 'Owner',     color: '#ffc65a', image: 'person1.png', names: ['Owner 1', 'Owner 2', 'Owner 3'] },
-        { role: 'Manager',   color: '#ff7a5c', image: 'person2.png', names: ['Manager 1', 'Manager 2'] },
-        { role: 'Developer', color: '#ff4fa3', image: 'person3.png', names: ['Developer 1'] },
-        { role: 'Admin',     color: '#c18bff', image: 'person4.png', names: ['Admin 1', 'Admin 2', 'Admin 3'] }
+        { role: 'Owner',     color: '#ffc65a', icon: 'crown',     names: ['MR.Mersad', 'MR.TOCO'] },
+        { role: 'Manager',   color: '#ff7a5c', icon: 'briefcase', names: ['MR.Majidi', 'MR.Meshkin'] },
+        { role: 'Developer', color: '#ff4fa3', icon: 'code',      names: ['Team DevKarimi'] },
+        { role: 'Designer',  color: '#c18bff', icon: 'palette',   names: ['Team DevKarimi', 'AROWN'] }
     ]
 
 };
