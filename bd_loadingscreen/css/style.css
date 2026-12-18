@@ -33,15 +33,11 @@
     --vi-accent: linear-gradient(90deg, #ff4fa3 0%, #ff7a5c 50%, #ffc65a 100%);
     --vi-accent-vertical: linear-gradient(180deg, #ffc65a 0%, #ff7a5c 50%, #ff4fa3 100%);
 
-    /* Panels: dark violet glass instead of plain black */
-    --vi-panel: linear-gradient(135deg, rgba(48, 14, 84, 0.66) 0%, rgba(22, 8, 44, 0.66) 100%);
-    --vi-panel-flat: rgba(30, 10, 58, 0.66);
-    /* Frosted glass (staff team panel): same violet, see-through, blurs the video behind it */
+    /* Frosted glass (all panels): violet, see-through, blurs the video behind it */
     --vi-glass: linear-gradient(160deg, rgba(132, 66, 214, 0.24) 0%, rgba(48, 14, 84, 0.40) 100%);
     --vi-glass-blur: blur(14px) saturate(150%);
     --vi-glass-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 30px rgba(20, 6, 40, 0.35);
     --vi-gradient-glass: linear-gradient(90deg, rgba(138, 43, 226, 0.60) 0%, rgba(224, 51, 155, 0.60) 32%, rgba(255, 92, 138, 0.60) 58%, rgba(255, 154, 60, 0.60) 84%, rgba(255, 198, 90, 0.60) 100%);
-    --vi-panel-edge: inset 0 0 0 1px rgba(255, 79, 163, 0.30), 0 0 18px rgba(224, 51, 155, 0.18);
 }
 
 html,
@@ -76,7 +72,35 @@ html {
     z-index: -99;
 }
 
+/* Soft violet shade over the edges of the video, so the UI stays readable on any footage */
+.video-background::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, rgba(18, 7, 38, 0.55) 0%, rgba(18, 7, 38, 0) 34%),
+        linear-gradient(270deg, rgba(18, 7, 38, 0.30) 0%, rgba(18, 7, 38, 0) 22%),
+        linear-gradient(0deg, rgba(18, 7, 38, 0.50) 0%, rgba(18, 7, 38, 0) 28%),
+        linear-gradient(180deg, rgba(18, 7, 38, 0.35) 0%, rgba(18, 7, 38, 0) 20%);
+}
+
+/* The UI glides in when the loading screen opens */
+@keyframes enter-left {
+    from { opacity: 0; transform: translateX(-18px); }
+}
+@keyframes enter-right {
+    from { opacity: 0; transform: translateX(18px); }
+}
+@keyframes enter-up {
+    from { opacity: 0; transform: translateY(12px); }
+}
+
 .menu-container {
+    animation: enter-up .7s cubic-bezier(.2, .7, .2, 1) .45s backwards;
     position: absolute;
     bottom: 0;
     text-align: left;
@@ -128,10 +152,13 @@ html {
     right: 0;
     margin-bottom: 4%;
     margin-right: 1%;
-    background: var(--vi-panel);
-    box-shadow: var(--vi-panel-edge);
+    background: var(--vi-glass);
+    -webkit-backdrop-filter: var(--vi-glass-blur);
+    backdrop-filter: var(--vi-glass-blur);
+    box-shadow: var(--vi-glass-edge);
     padding: 0.6%;
     border-radius: 30px;
+    animation: enter-up .7s cubic-bezier(.2, .7, .2, 1) .45s backwards;
 }
 
 .circleG{   
@@ -169,33 +196,50 @@ div#circleG > .circleG:nth-child(even) {
 }
 
 
-/* Social icons (top right): small, no box behind them, one under the other */
-.discord,
-.tiktok,
-.website {
+/* Top right corner: social icons in a row, the music pill under them */
+.top-right {
     position: absolute;
     top: 0;
     right: 0;
     margin-top: 4%;
     margin-right: 1%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
 }
 
-.tiktok {
-    margin-top: calc(4% + 44px);
+/* Discord is first in the HTML, so it sits at the far right and the others line up to its left */
+.socials {
+    display: flex;
+    flex-direction: row-reverse;
+    /* the pictures have empty space around the symbol: pull the row out so it lines up with the pill below */
+    margin-right: -6px;
+    margin-bottom: 8px;
+    animation: enter-right .7s cubic-bezier(.2, .7, .2, 1) .15s backwards;
 }
 
+.discord,
+.tiktok,
 .website {
-    margin-top: calc(4% + 88px);
+    margin-left: 6px;
 }
 
-.discord img,
-.tiktok img,
-.website img {
+.socials a {
+    display: block;
+}
+
+.socials img {
     display: block;
     width: 36px;
     height: 36px;
-    /* no box any more: a soft shadow keeps the white icons readable on a bright video */
+    /* no box behind the icons: a soft shadow keeps them readable on a bright video */
     filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .75)) drop-shadow(0 0 6px rgba(0, 0, 0, .35));
+    transition: transform .18s ease, filter .18s ease;
+}
+
+.socials a:hover img {
+    transform: translateY(-2px) scale(1.14);
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .75)) drop-shadow(0 0 8px rgba(255, 79, 163, .95));
 }
 
 .shaded-text {
@@ -207,7 +251,9 @@ div#circleG > .circleG:nth-child(even) {
     -webkit-background-clip: text;
     animation: gradient-animation 5s infinite;
     animation-fill-mode: forwards;
-    width: 120px;
+    /* one line; main.js sets the min-width to the longest text so the pill never changes size */
+    white-space: nowrap;
+    min-width: 120px;
     text-align: center;
   }
 
@@ -259,6 +305,7 @@ div#circleG > .circleG:nth-child(even) {
     justify-content: space-between;
     width: 100%;
     margin-bottom: 8px;
+    animation: enter-left .7s cubic-bezier(.2, .7, .2, 1) .1s backwards;
   }
 
   .server-logo {
@@ -310,6 +357,7 @@ div#circleG > .circleG:nth-child(even) {
     -webkit-backdrop-filter: var(--vi-glass-blur);
     backdrop-filter: var(--vi-glass-blur);
     box-shadow: var(--vi-glass-edge);
+    animation: enter-left .7s cubic-bezier(.2, .7, .2, 1) .25s backwards;
     max-height: 600px;
     width: 300px;
     font-family: 'Montserrat', sans-serif;
@@ -353,6 +401,12 @@ div#circleG > .circleG:nth-child(even) {
     width: 60px;
     margin-right: 15px;
     border-radius: 50%;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.20), 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* Thin line between two staff rows */
+.person + .person {
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .person {
@@ -413,39 +467,44 @@ div#circleG > .circleG:nth-child(even) {
  color: var(--vi-lilac);
 }
 
+/* Music pill: equalizer bars + scrolling song name in one glass pill */
+.load{
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding-left: 10px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--vi-glass);
+  -webkit-backdrop-filter: var(--vi-glass-blur);
+  backdrop-filter: var(--vi-glass-blur);
+  box-shadow: var(--vi-glass-edge);
+  animation: enter-right .7s cubic-bezier(.2, .7, .2, 1) .3s backwards;
+}
+
+.loader{
+  height: 30px;
+  display: flex;
+  align-items: center;
+  padding-right: 4px;
+}
+
 .songname{
   color: rgb(255, 255, 255);
   font-size: 12px;
   font-family: 'Montserrat', sans-serif;
   text-shadow: -1px -1px 1px rgba(255, 255, 255, .1), 1px 1px 1px rgba(0, 0, 0, .5);
-  background-color: var(--vi-panel-flat);
-  border-radius: 0px 30px 30px 0px; 
-  align-items: center;
   width: 200px;
   overflow: hidden;
   white-space: nowrap;
+  line-height: 36px;
+  /* the name fades in and out at both ends of the pill */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 88%, transparent 100%);
 }
 
-.load{
-  position: absolute;
-  right: 0;
-  margin-top: 4.5%;
-  margin-right: 6%;
-  display: flex;
-  overflow: hidden;
-}
-
-.loader{
-  height: 34px;
-  display: flex;
-  align-items: center;
-  right: 0;
-  background-color: var(--vi-panel-flat);
-  border-radius: 30px 0px 0px 30px; 
-  padding-top: 2.5px;
-  padding-bottom: 2.5px;
-  padding-right: 6px;
-  padding-left: 5px;
+.songname p {
+  margin: 0;
 }
 
 .loader .stroke {

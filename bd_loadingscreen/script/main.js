@@ -72,15 +72,55 @@ var shadedText = document.querySelector('.shaded-text');
 var texts = ["JOINING SERVER", "PREPARING ASSETS", "ESTABLISHING CONNECTION"];
 var currentText = 0;
 
-setInterval(function() {
-currentText = (currentText + 1) % texts.length;
-shadedText.classList.remove('fade-out');
-void shadedText.offsetWidth;
-shadedText.classList.add('fade-out');
-setTimeout(function() {
-shadedText.textContent = texts[currentText];
-}, 1000);
-}, 4000);
+// The text is invisible between second 2 and 4 of its 5 second fade (gradient-animation in style.css).
+// The words are swapped in the middle of that gap (second 3), so the change itself is never seen.
+function nextText() {
+    currentText = (currentText + 1) % texts.length;
+    shadedText.textContent = texts[currentText];
+}
+
+(function swapLoop() {
+    var ROUND = 5000, SWAP_AT = 3000;
+    var fade = shadedText.getAnimations ? shadedText.getAnimations()[0] : null;
+
+    // where the fade is right now, in ms since the start of the current round
+    function elapsed() {
+        return fade && fade.currentTime ? fade.currentTime % ROUND : 0;
+    }
+
+    if (!fade) { // very old browser: plain timer
+        setTimeout(function() { nextText(); setInterval(nextText, ROUND); }, SWAP_AT);
+        return;
+    }
+
+    function schedule() {
+        var now = elapsed();
+        var wait = now < SWAP_AT - 50 ? SWAP_AT - now : ROUND + SWAP_AT - now;
+        setTimeout(function() {
+            var at = elapsed();
+            // only swap while the text really is invisible; a late timer just waits for the next round
+            if (at > 2100 && at < 3900) nextText();
+            schedule();
+        }, wait);
+    }
+    schedule();
+})();
+
+// Keeps the loading pill the same size for every text (measured again once the fonts are loaded)
+function fitShadedText() {
+    var probe = shadedText.cloneNode(false);
+    probe.style.cssText = 'position:absolute;visibility:hidden;min-width:0;animation:none;';
+    shadedText.parentNode.appendChild(probe);
+    var widest = 0;
+    texts.forEach(function(text) {
+        probe.textContent = text;
+        widest = Math.max(widest, probe.getBoundingClientRect().width);
+    });
+    shadedText.parentNode.removeChild(probe);
+    shadedText.style.minWidth = Math.ceil(widest) + 'px';
+}
+fitShadedText();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitShadedText);
 //SHADED-TEXT - Function for switching words in loading animation
 
 //BACKGROUND VIDEO - Looks for the background video and plays the first file that works

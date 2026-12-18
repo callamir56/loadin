@@ -33,16 +33,33 @@
         </div>
     </div>
 
-    <div class="discord">
-        <a href="https://discord.gg/4VwXy4aDBd" target="_blank" rel="noopener noreferrer" onclick="window.invokeNative('openUrl', 'https://discord.gg/4VwXy4aDBd');"><img src="img/Discord.png"></a>
-    </div>
+    <!-- Top right: social icons in a row (Discord at the far right), the music pill under them -->
+    <div class="top-right">
+        <div class="socials">
+            <div class="discord">
+                <a href="https://discord.gg/4VwXy4aDBd" target="_blank" rel="noopener noreferrer" onclick="window.invokeNative('openUrl', 'https://discord.gg/4VwXy4aDBd');"><img src="img/Discord.png"></a>
+            </div>
+            <div class="tiktok">
+                <a href="https://www.youtube.com/@digitalrangertv" target="_blank" rel="noopener noreferrer" onclick="window.invokeNative('openUrl', 'https://www.youtube.com/@digitalrangertv');"><img src="img/Tiktok.png"></a>
+            </div>
+            <div class="website">
+                <a href="https://ko-fi.com/bebikdev" target="_blank" rel="noopener noreferrer" onclick="window.invokeNative('openUrl', 'https://ko-fi.com/bebikdev');"><img src="img/Site.png"></a>
+            </div>
+        </div>
 
-    <div class="tiktok">
-        <a href="https://www.youtube.com/@digitalrangertv" target="_blank" rel="noopener noreferrer" onclick="window.invokeNative('openUrl', 'https://www.youtube.com/@digitalrangertv');"><img src="img/Tiktok.png"></a>
-    </div>
+        <div class="load">
+            <div class="loader">
+                <div class="stroke"></div>
+                <div class="stroke"></div>
+                <div class="stroke"></div>
+              </div>
 
-    <div class="website">
-        <a href="https://ko-fi.com/bebikdev" target="_blank" rel="noopener noreferrer" onclick="window.invokeNative('openUrl', 'https://ko-fi.com/bebikdev');"><img src="img/Site.png"></a>
+            <div class="songname">
+                  <div class="slide-right">
+                    <p id="songname"></p>
+                  </div>
+            </div>
+        </div>
     </div>
 
 
@@ -111,19 +128,6 @@
     </div>
     </div>
 
-<div class="load">
-    <div class="loader">
-        <div class="stroke"></div>
-        <div class="stroke"></div>
-        <div class="stroke"></div>
-      </div>
-
-    <div class="songname">
-          <div class="slide-right">
-            <p id="songname"></p>
-          </div>
-    </div>
-</div>
     
     <div class="video-background video-container noselect">
         <video id="bgvideo" autoplay loop muted playsinline preload="auto"></video>
