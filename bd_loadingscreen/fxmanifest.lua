@@ -1,6 +1,3 @@
--- Looking for more free scripts? Check out our community : https://lxrdev.com/Community/free-scripts
--- Join our Discord : https://discord.com/invite/R9KgyCkXJp
-
 fx_version 'cerulean'
 description "Loadingscreen script by BebikDEV"
 games { 'gta5' }

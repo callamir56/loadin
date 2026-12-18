@@ -1,4 +1,3 @@
-/* Fonts of the server name (shipped in the "fonts" folder) */
 @font-face {
     font-family: 'Brand Sans';
     font-style: italic;
@@ -14,26 +13,19 @@
     src: url('../fonts/permanent-marker-latin-400-normal.woff2') format('woff2');
 }
 
-/* =========================================================================
-   GTA VI COLOR PALETTE
-   Change a color here and it updates everywhere in the UI.
-   ========================================================================= */
 :root {
-    --vi-purple: #8a2be2;   /* night sky violet   */
-    --vi-magenta: #e0339b;  /* neon magenta       */
-    --vi-pink: #ff4fa3;     /* Vice City pink     */
-    --vi-coral: #ff7a5c;    /* sunset coral       */
-    --vi-orange: #ff9a3c;   /* sunset orange      */
-    --vi-gold: #ffc65a;     /* low sun gold       */
-    --vi-lilac: #c18bff;    /* soft violet (text) */
+    --vi-purple: #8a2be2;
+    --vi-magenta: #e0339b;
+    --vi-pink: #ff4fa3;
+    --vi-coral: #ff7a5c;
+    --vi-orange: #ff9a3c;
+    --vi-gold: #ffc65a;
+    --vi-lilac: #c18bff;
 
-    /* The GTA VI logo gradient: violet -> magenta -> pink -> orange -> gold */
     --vi-gradient: linear-gradient(90deg, #8a2be2 0%, #e0339b 32%, #ff5c8a 58%, #ff9a3c 84%, #ffc65a 100%);
-    /* Brighter part of the same gradient, for small accents and text on dark panels */
     --vi-accent: linear-gradient(90deg, #ff4fa3 0%, #ff7a5c 50%, #ffc65a 100%);
     --vi-accent-vertical: linear-gradient(180deg, #ffc65a 0%, #ff7a5c 50%, #ff4fa3 100%);
 
-    /* Frosted glass (all panels): violet, see-through, blurs the video behind it */
     --vi-glass: linear-gradient(160deg, rgba(132, 66, 214, 0.24) 0%, rgba(48, 14, 84, 0.40) 100%);
     --vi-glass-blur: blur(14px) saturate(150%);
     --vi-glass-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 30px rgba(20, 6, 40, 0.35);
@@ -49,18 +41,17 @@ body {
     overflow: hidden;
 }
 
-/* Sunset shown behind the video while it loads (or if it fails to load) */
 html {
     background: linear-gradient(180deg, #120726 0%, #2e0f5c 30%, #7a1c80 58%, #c9357f 80%, #f0704a 100%);
 }
 
 .noselect {
-    -webkit-touch-callout: none; /* iOS Safari */
-    -webkit-user-select: none; /* Safari */
-    -khtml-user-select: none; /* Konqueror HTML */
-    -moz-user-select: none; /* Old versions of Firefox */
-    -ms-user-select: none; /* Internet Explorer/Edge */
-    user-select: none; /* Non-prefixed version, currently supported by Chrome, Edge, Opera, and Firefox */
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
 }
 
 .video-background {
@@ -72,7 +63,6 @@ html {
     z-index: -99;
 }
 
-/* Soft violet shade over the edges of the video, so the UI stays readable on any footage */
 .video-background::after {
     content: "";
     position: absolute;
@@ -88,7 +78,6 @@ html {
         linear-gradient(180deg, rgba(18, 7, 38, 0.35) 0%, rgba(18, 7, 38, 0) 20%);
 }
 
-/* The UI glides in when the loading screen opens */
 @keyframes enter-left {
     from { opacity: 0; transform: translateX(-18px); }
 }
@@ -128,7 +117,6 @@ html {
 }
 
 .video-container video {
-    /* Fill the whole screen, keep the aspect ratio and crop what does not fit */
     position: absolute;
     top: 0;
     left: 0;
@@ -196,7 +184,6 @@ div#circleG > .circleG:nth-child(even) {
 }
 
 
-/* Top right corner: social icons in a row, the music pill under them */
 .top-right {
     position: absolute;
     top: 0;
@@ -208,11 +195,9 @@ div#circleG > .circleG:nth-child(even) {
     align-items: flex-end;
 }
 
-/* Discord is first in the HTML, so it sits at the far right and the others line up to its left */
 .socials {
     display: flex;
     flex-direction: row-reverse;
-    /* the pictures have empty space around the symbol: pull the row out so it lines up with the pill below */
     margin-right: -6px;
     margin-bottom: 8px;
     animation: enter-right .7s cubic-bezier(.2, .7, .2, 1) .15s backwards;
@@ -232,7 +217,6 @@ div#circleG > .circleG:nth-child(even) {
     display: block;
     width: 36px;
     height: 36px;
-    /* no box behind the icons: a soft shadow keeps them readable on a bright video */
     filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .75)) drop-shadow(0 0 6px rgba(0, 0, 0, .35));
     transition: transform .18s ease, filter .18s ease;
 }
@@ -253,7 +237,6 @@ div#circleG > .circleG:nth-child(even) {
     -webkit-background-clip: text;
     animation: gradient-animation 5s infinite;
     animation-fill-mode: forwards;
-    /* one line; main.js sets the min-width to the longest text so the pill never changes size */
     white-space: nowrap;
     min-width: 80px;
     text-align: center;
@@ -283,8 +266,6 @@ div#circleG > .circleG:nth-child(even) {
     }
   }
 
-  /* Left side of the screen, vertically centered:
-     server logo and name on top, staff team panel under them */
   .left-column {
     position: absolute;
     top: 0;
@@ -295,12 +276,10 @@ div#circleG > .circleG:nth-child(even) {
     width: 300px;
   }
 
-  /* Short screens: shrink the column a little so it stays clear of the key hints */
   @media (max-height: 800px) {
     .left-column { zoom: 0.85; }
   }
 
-  /* Small logo on the left, server name next to it, together as wide as the panel */
   .server-brand {
     display: flex;
     align-items: center;
@@ -313,7 +292,6 @@ div#circleG > .circleG:nth-child(even) {
   .server-logo {
     display: block;
     height: 64px;
-    /* the picture has a soft shadow around it: pull it out so the neon lines up with the panel edge */
     margin: -5px 0 -5px -7px;
   }
 
@@ -353,7 +331,6 @@ div#circleG > .circleG:nth-child(even) {
     filter: drop-shadow(0 0 5px rgba(255, 79, 163, .85));
   }
 
-  /* Staff team panel: frosted violet glass */
   .scroll-box {
     background: var(--vi-glass);
     -webkit-backdrop-filter: var(--vi-glass-blur);
@@ -368,12 +345,6 @@ div#circleG > .circleG:nth-child(even) {
     border-radius: 10px;
     overflow: hidden;
 }
-
-/*
-.scroll-box::-webkit-scrollbar {
-  display: none;
-}
-*/
 
 .header {
     padding-top: 10px;
@@ -390,7 +361,6 @@ div#circleG > .circleG:nth-child(even) {
     border-radius: 10px 10px 0px 0px;
 }
 
-/* Icon next to the STAFF TEAM title */
 .header-icon {
     width: 22px;
     height: 22px;
@@ -406,7 +376,6 @@ div#circleG > .circleG:nth-child(even) {
     box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.20), 0 4px 10px rgba(0, 0, 0, 0.35);
 }
 
-/* Thin line between two staff rows */
 .person + .person {
     border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
@@ -425,7 +394,6 @@ div#circleG > .circleG:nth-child(even) {
   animation: staff-fade 6s ease-in-out infinite;
 }
 
-/* Staff names fade out and come back, one after the other */
 @keyframes staff-fade {
   0%, 58% {
     opacity: 1;
@@ -469,7 +437,6 @@ div#circleG > .circleG:nth-child(even) {
  color: var(--vi-lilac);
 }
 
-/* Music pill: equalizer bars + scrolling song name in one glass pill */
 .load{
   display: flex;
   align-items: center;
@@ -500,7 +467,6 @@ div#circleG > .circleG:nth-child(even) {
   overflow: hidden;
   white-space: nowrap;
   line-height: 36px;
-  /* the name fades in and out at both ends of the pill */
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 88%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 88%, transparent 100%);
 }
@@ -543,7 +509,6 @@ div#circleG > .circleG:nth-child(even) {
 }
 
 
-/* The song name scrolls through the pill from right to left, whatever its length */
 .slide-right {
   display: inline-block;
   padding-left: 100%;
