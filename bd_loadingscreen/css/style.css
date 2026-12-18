@@ -169,40 +169,33 @@ div#circleG > .circleG:nth-child(even) {
 }
 
 
-.discord {
+/* Social icons (top right): small, no box behind them, one under the other */
+.discord,
+.tiktok,
+.website {
     position: absolute;
     top: 0;
     right: 0;
     margin-top: 4%;
     margin-right: 1%;
-    background: var(--vi-panel);
-    box-shadow: var(--vi-panel-edge);
-    border-radius: 10px;
-    height: 55px;
 }
 
 .tiktok {
-    position: absolute;
-    top: 0;
-    right: 0;
-    margin-top: 7.5%;
-    margin-right: 1%;
-    background: var(--vi-panel);
-    box-shadow: var(--vi-panel-edge);
-    border-radius: 10px;
-    height: 55px;
+    margin-top: calc(4% + 44px);
 }
 
 .website {
-    position: absolute;
-    top: 0;
-    right: 0;
-    margin-top: 11%;
-    margin-right: 1%;
-    background: var(--vi-panel);
-    box-shadow: var(--vi-panel-edge);
-    border-radius: 10px;
-    height: 55px;
+    margin-top: calc(4% + 88px);
+}
+
+.discord img,
+.tiktok img,
+.website img {
+    display: block;
+    width: 36px;
+    height: 36px;
+    /* no box any more: a soft shadow keeps the white icons readable on a bright video */
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .75)) drop-shadow(0 0 6px rgba(0, 0, 0, .35));
 }
 
 .shaded-text {
@@ -242,14 +235,21 @@ div#circleG > .circleG:nth-child(even) {
     }
   }
 
-  /* Left side of the screen: server logo and name on top, staff team panel under them */
+  /* Left side of the screen, vertically centered:
+     server logo and name on top, staff team panel under them */
   .left-column {
     position: absolute;
     top: 0;
+    bottom: 0;
     left: 0;
-    margin-top: 4%;
-    margin-left: 1%;
+    margin: auto 0 auto 1%;
+    height: fit-content;
     width: 300px;
+  }
+
+  /* Short screens: shrink the column a little so it stays clear of the key hints */
+  @media (max-height: 800px) {
+    .left-column { zoom: 0.85; }
   }
 
   /* Small logo on the left, server name next to it, together as wide as the panel */
