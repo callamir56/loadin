@@ -69,7 +69,8 @@ window.addEventListener('keydown', function(event) {
 //SHADED-TEXT - Function for switching words in loading animation
 
 var shadedText = document.querySelector('.shaded-text');
-var texts = ["JOINING SERVER", "PREPARING ASSETS", "ESTABLISHING CONNECTION"];
+// Texts of the loading pill (bottom right). The pill is as wide as the longest one, so keep them short.
+var texts = ["JOINING SERVER", "LOADING ASSETS", "CONNECTING"];
 var currentText = 0;
 
 // The text is invisible between second 2 and 4 of its 5 second fade (gradient-animation in style.css).

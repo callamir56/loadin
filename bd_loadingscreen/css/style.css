@@ -255,7 +255,7 @@ div#circleG > .circleG:nth-child(even) {
     animation-fill-mode: forwards;
     /* one line; main.js sets the min-width to the longest text so the pill never changes size */
     white-space: nowrap;
-    min-width: 120px;
+    min-width: 80px;
     text-align: center;
   }
 
