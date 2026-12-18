@@ -64,30 +64,34 @@ function nextText() {
     shadedText.textContent = texts[currentText];
 }
 
-(function swapLoop() {
-    var ROUND = 5000, SWAP_AT = 3000;
-    var fade = shadedText.getAnimations ? shadedText.getAnimations()[0] : null;
+function whenHidden(element, hiddenFrom, hiddenTo, action) {
+    var style = getComputedStyle(element);
+    var round = parseFloat(style.animationDuration) * 1000;
+    var delay = parseFloat(style.animationDelay) * 1000;
+    if (!(round > 0)) return;
 
-    function elapsed() {
-        return fade && fade.currentTime ? fade.currentTime % ROUND : 0;
+    var fade = element.getAnimations ? element.getAnimations()[0] : null;
+    var started = performance.now();
+    var target = round * (hiddenFrom + hiddenTo) / 2;
+
+    function position() {
+        var time = fade && typeof fade.currentTime === 'number' ? fade.currentTime : performance.now() - started;
+        time -= delay;
+        return time < 0 ? time : time % round;
     }
 
-    if (!fade) {
-        setTimeout(function() { nextText(); setInterval(nextText, ROUND); }, SWAP_AT);
-        return;
-    }
-
-    function schedule() {
-        var now = elapsed();
-        var wait = now < SWAP_AT - 50 ? SWAP_AT - now : ROUND + SWAP_AT - now;
+    (function schedule() {
+        var now = position();
+        var wait = now < target - 50 ? target - now : round + target - now;
         setTimeout(function() {
-            var at = elapsed();
-            if (at > 2100 && at < 3900) nextText();
+            var at = position() / round;
+            if (at > hiddenFrom && at < hiddenTo) action();
             schedule();
         }, wait);
-    }
-    schedule();
-})();
+    })();
+}
+
+whenHidden(shadedText, 0.42, 0.78, nextText);
 
 function fitShadedText() {
     var probe = shadedText.cloneNode(false);
@@ -103,6 +107,62 @@ function fitShadedText() {
 }
 fitShadedText();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitShadedText);
+
+(function staffTeam() {
+    var box = document.querySelector('.scroll-box');
+    var staff = (window.Config && Array.isArray(Config.staff)) ? Config.staff : [];
+    if (!box) return;
+    var rows = 0;
+
+    staff.forEach(function(entry) {
+        if (!entry) return;
+        var members = (Array.isArray(entry.names) ? entry.names : [entry.names]).map(function(member) {
+            var custom = member && typeof member === 'object';
+            return { name: custom ? member.name : member, image: (custom && member.image) || entry.image };
+        }).filter(function(member) { return member.name; });
+        if (!members.length) return;
+
+        var delay = (rows++ * 0.45) + 's';
+        var current = 0;
+
+        var person = document.createElement('div');
+        person.className = 'person';
+
+        var image = document.createElement('img');
+        if (members[0].image) image.src = 'img/' + members[0].image;
+        image.style.animationDelay = delay;
+        person.appendChild(image);
+
+        var text = document.createElement('span');
+        text.className = 'menu-text';
+        text.style.animationDelay = delay;
+        var name = document.createTextNode(members[0].name);
+        var role = document.createElement('div');
+        role.textContent = entry.role || '';
+        if (entry.color) role.style.color = entry.color;
+        text.appendChild(name);
+        text.appendChild(document.createElement('br'));
+        text.appendChild(role);
+        person.appendChild(text);
+        box.appendChild(person);
+
+        if (members.length < 2) return;
+
+        var images = members.map(function(member) { return member.image; });
+        if (images.some(function(file) { return file !== images[0]; })) {
+            person.classList.add('swap-image');
+            images.forEach(function(file) { if (file) new Image().src = 'img/' + file; });
+        }
+
+        whenHidden(text, 0.745, 0.815, function() {
+            current = (current + 1) % members.length;
+            name.nodeValue = members[current].name;
+            if (person.classList.contains('swap-image') && members[current].image) {
+                image.src = 'img/' + members[current].image;
+            }
+        });
+    });
+})();
 
 (function backgroundVideo() {
     var video = document.getElementById('bgvideo');

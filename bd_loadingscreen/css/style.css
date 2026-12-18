@@ -390,7 +390,24 @@ div#circleG > .circleG:nth-child(even) {
 
 .person .menu-text{
   text-align: left;
-  padding-right: 5%;
+  animation: staff-fade 6s ease-in-out infinite;
+  flex: 1;
+  min-width: 0;
+  margin: -4px 0 -4px -4px;
+  padding: 4px 5% 4px 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.person .menu-text div {
+  margin: 0 0 -4px -4px;
+  padding: 0 0 4px 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.person.swap-image img {
   animation: staff-fade 6s ease-in-out infinite;
 }
 
@@ -408,33 +425,10 @@ div#circleG > .circleG:nth-child(even) {
     filter: blur(0);
   }
 }
-.person:nth-child(3) .menu-text { animation-delay: .45s; }
-.person:nth-child(4) .menu-text { animation-delay: .9s; }
-.person:nth-child(5) .menu-text { animation-delay: 1.35s; }
-.person:nth-child(6) .menu-text { animation-delay: 1.8s; }
-.person:nth-child(7) .menu-text { animation-delay: 2.25s; }
-.person:nth-child(8) .menu-text { animation-delay: 2.7s; }
-.person:nth-child(9) .menu-text { animation-delay: 3.15s; }
 
 .person:last-child{
   border-radius: 0px 0px 10px 10px;
   padding-bottom: 10px;
-}
-
-.owner-role{
-  color: var(--vi-gold);
-}
-
-.manager-role{
- color: var(--vi-coral);
-}
-
-.developer-role{
- color: var(--vi-pink);
-}
-
-.admin-role{
- color: var(--vi-lilac);
 }
 
 .load{

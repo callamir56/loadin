@@ -14,6 +14,14 @@ This script was made for you by **BebikDEV**. We will be glad for any support on
 - Put your songs in the **song** folder
 - Open **config.js** and set the file name and the name shown on screen for each song
 
+# Staff Team
+- Open **config.js**, the list is in `staff`. One line is one row of the Staff Team box
+- `role` = the text under the name, `color` = the color of that text, `image` = the picture (a file in the **img** folder)
+- `names` = everyone who has that role. With more than one name, the row shows them one after another: the name fades out, the next one fades in
+- Example with 3 owners: `names: ['Ali', 'Reza', 'Sara']`
+- If every person should have an own picture, write the name like this: `names: [{ name: 'Ali', image: 'ali.png' }, { name: 'Reza', image: 'reza.png' }]`
+- Add or remove lines to add or remove roles (keep the commas between the lines)
+
 # Background video
 - Put your video in the **video** folder and name it **bgvideo.webm** or **bgvideo.mp4** (if both exist, the .webm one is used)
 - FiveM plays **.webm (VP8/VP9)** reliably. **.mp4 (H.264)** often does not play in game, so convert it to .webm if the background stays empty
